@@ -8,9 +8,21 @@
   </head>
   <body>
     <div id="app">
-      <h1></h1>
+      <div id="app">
+      <h1>Gestor de tareas</h1>
+      <button id="btn-tema" type="button">🌙 Modo oscuro</button>
+      <p id="resumen"></p>
+
+      <form id="form-tarea">
+        <input type="text" id="input-tarea" placeholder="¿Qué necesitas hacer?" autocomplete="off">
+        <button type="submit">Añadir</button>
+      </form>
+      <p id="error-form"></p>
+
+      <ul id="lista"></ul>
       <p id="resumen"></p>
       <ul id="lista"></ul>
+      <button id="btn-limpiar" type="button">🧹 Borrar completadas</button>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
