@@ -8,22 +8,78 @@
   </head>
   <body>
     <div id="app">
-      <div id="app">
-      <h1>Gestor de tareas</h1>
-      <button id="btn-tema" type="button">🌙 Modo oscuro</button>
-      <p id="resumen"></p>
+      <header>
+        <h1 class="titulo">Gestor de tareas</h1>
+        <button id="btn-tema" type="button">🌙 Modo oscuro</button>
+      </header>
 
-      <form id="form-tarea">
-        <input type="text" id="input-tarea" placeholder="¿Qué necesitas hacer?" autocomplete="off">
-        <button type="submit">Añadir</button>
-      </form>
-      <p id="error-form"></p>
+      <main>
+        <section aria-label="Nueva tarea">
+          <p id="resumen"></p>
 
-      <ul id="lista"></ul>
-      <p id="resumen"></p>
-      <ul id="lista"></ul>
-      <button id="btn-limpiar" type="button">🧹 Borrar completadas</button>
+          <form id="form-tarea" novalidate>
+            <div class="campo">
+              <label for="input-tarea">Tarea</label>
+              <input
+                type="text"
+                id="input-tarea"
+                placeholder="¿Qué necesitas hacer?"
+                autocomplete="off"
+                required
+                minlength="3"
+                maxlength="80"
+              />
+            </div>
+            <p id="error-tarea" class="error-campo"></p>
+
+            <div class="campo">
+              <label for="input-etiqueta">Etiqueta(opcional)</label>
+              <input
+                type="text"
+                id="input-etiqueta"
+                placeholder="ej. dom, react, examen-1"
+                autocomplete="off"
+                maxlength="15"
+              />
+            </div>
+            <p id="error-etiqueta" class="error-campo"></p>
+            <button type="submit">Añadir</button>
+          </form>
+        </section>
+
+        <section id="filtros" aria-label="Filtros de tareas">
+          <input
+            type="search"
+            id="busqueda"
+            placeholder="Buscar..."
+            autocomplete="off"
+          />
+          <select id="filtro-etiqueta" aria-label="Filtrar por etiqueta"></select>
+          Pendientes primero<input type="checkbox" id="pendientesPrimero">
+          <button id="btn-reset-filtros" type="button">Limpiar filtros</button>
+        </section>
+
+        <select id="filtro-estado" aria-label="Filtrar por estado">
+          <option value="todas">Todas</option>
+          <option value="pendientes">Pendientes</option>
+          <option value="completadas">Completadas</option>
+        </select>
+
+        <section aria-label="Lista de tareas">
+          <ul id="lista"></ul>
+
+          <div class="acciones">
+            <button id="btn-limpiar" type="button">
+              🧹 Borrar completadas
+            </button>
+            <button id="btn-vaciar" type="button">
+              🗑️ Vaciar todo
+            </button>
+          </div>
+        </section>
+      </main>
     </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
